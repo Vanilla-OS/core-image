@@ -21,3 +21,11 @@ sources:
     - libnss-mdns
     - systemd-timesyncd
     - iputils-ping
+modules:
+  - name: systemd-networkd
+    type: shell
+    commands:
+      - systemctl disable systemd-networkd
+      - systemctl disable systemd-networkd-varlink.socket
+      - systemctl disable systemd-networkd-varlink-metrics.socket
+      - systemctl disable systemd-networkd.socket
